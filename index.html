@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo-container">
+                <div class="logo">📚</div>
+                <div class="logo-text">Academic Tracker Portal</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+            <button class="logout-btn" title="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar hidden" id="sidebar">
+            <nav>
+                <button onclick="showSection('dashboard')" class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </button>
+                <button onclick="showSection('profile')" class="nav-btn" data-section="profile">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+                <button onclick="showSection('courses')" class="nav-btn" data-section="courses">
+                    <i class="fas fa-book"></i> Courses
+                </button>
+                <button onclick="showSection('assignments')" class="nav-btn" data-section="assignments">
+                    <i class="fas fa-file-alt"></i> Assignments
+                </button>
+                <button onclick="showSection('transcript')" class="nav-btn" data-section="transcript">
+                    <i class="fas fa-download"></i> Transcript
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h1 class="section-title">Welcome back, <span id="student-name">Victor Aleje</span>!</h1>
+                <p class="section-subtitle">Track your academic progress and achievements</p>
+
+                <!-- Stats Grid -->
+                <div class="grid">
+                    <div class="stat-card">
+                        <div class="stat-label">GPA</div>
+                        <div class="stat-value" id="gpa-display">0.00</div>
+                        <div class="stat-unit">out of 5.0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">CGPA</div>
+                        <div class="stat-value" id="cgpa-display">0.00</div>
+                        <div class="stat-unit">Cumulative</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Courses</div>
+                        <div class="stat-value" id="course-count">0</div>
+                        <div class="stat-unit">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Units</div>
+                        <div class="stat-value" id="total-units">0</div>
+                        <div class="stat-unit">Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Standing</div>
+                        <div id="standing-display" class="standing-badge standing-pass">Pass</div>
+                    </div>
+                </div>
+
+                <!-- Recent Courses -->
+                <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">Recent Courses</h2>
+                <div id="recent-courses-container">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-book-open"></i></div>
+                        <p>No courses added yet. Start by adding your first course!</p>
+                    </div>
+                </div>
+
+                <!-- Recent Assignments -->
+                <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">Recent Assignments</h2>
+                <div id="recent-assignments-container">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-file-alt"></i></div>
+                        <p>No assignments recorded yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <h1 class="section-title">Student Profile</h1>
+                <p class="section-subtitle">Manage your personal information</p>
+
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-image-container">
+                            <img id="profile-image" src="https://d2xsxph8kpxj0f.cloudfront.net/310519663762193723/m7qHTwHATqQPwWpEDgqQgx/student-profile-placeholder-Jnzi47X4NEfpr8p37f9QUU.webp" alt="Profile" class="profile-image">
+                            <button class="btn btn-secondary btn-sm" onclick="editProfileImage()">
+                                <i class="fas fa-edit"></i> Change Photo
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-info-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profile-name" value="Chioma Okafor">
+                                </div>
+                                <div class="form-group">
+                                    <label>Matric Number</label>
+                                    <input type="text" id="profile-matric" value="2021/001234">
+                                </div>
+                            </div>
+                            <div class="profile-info-row">
+                                <div class="form-group">
+                                    <label>Department</label>
+                                    <input type="text" id="profile-department" value="Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Level</label>
+                                    <select id="profile-level">
+                                        <option value="100">100 Level</option>
+                                        <option value="200" selected>200 Level</option>
+                                        <option value="300">300 Level</option>
+                                        <option value="400">400 Level</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="profile-info-row">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profile-email" value="chioma.okafor@student.edu.ng">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" id="profile-phone" value="+234 801 234 5678">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="saveProfile()">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses" class="section">
+                <h1 class="section-title">Course Manager</h1>
+                <p class="section-subtitle">Add, edit, and manage your courses</p>
+
+                <div class="card">
+                    <h3 class="card-title">Add New Course</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Course Code *</label>
+                            <input type="text" id="course-code" placeholder="e.g., CS201">
+                        </div>
+                        <div class="form-group">
+                            <label>Course Title *</label>
+                            <input type="text" id="course-title" placeholder="e.g., Data Structures">
+                        </div>
+                        <div class="form-group">
+                            <label>Units *</label>
+                            <input type="number" id="course-units" placeholder="e.g., 3" min="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Lecturer</label>
+                            <input type="text" id="course-lecturer" placeholder="Lecturer name">
+                        </div>
+                        <div class="form-group">
+                            <label>Tutor</label>
+                            <input type="text" id="course-tutor" placeholder="Tutor name">
+                        </div>
+                        <div class="form-group">
+                            <label>Grade</label>
+                            <select id="course-grade">
+                                <option value="A">A (5.0)</option>
+                                <option value="B">B (4.0)</option>
+                                <option value="C">C (3.0)</option>
+                                <option value="D">D (2.0)</option>
+                                <option value="E">E (1.0)</option>
+                                <option value="F">F (0.0)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Semester</label>
+                            <select id="course-semester">
+                                <option value="1">First Semester</option>
+                                <option value="2">Second Semester</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="addCourse()">
+                        <i class="fas fa-plus"></i> Add Course
+                    </button>
+                </div>
+
+                <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">Your Courses</h2>
+                <div id="courses-container">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-book-open"></i></div>
+                        <p>No courses added yet. Add your first course to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments" class="section">
+                <h1 class="section-title">Assignment Tracker</h1>
+                <p class="section-subtitle">Track your assignment submissions and results</p>
+
+                <div class="card">
+                    <h3 class="card-title">Record Assignment</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Course *</label>
+                            <select id="assignment-course">
+                                <option value="">Select course</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assignment Title *</label>
+                            <input type="text" id="assignment-title" placeholder="e.g., Assignment 1">
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="assignment-due-date">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Submission Date</label>
+                            <input type="date" id="assignment-submission-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Score *</label>
+                            <input type="number" id="assignment-score" placeholder="e.g., 85" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Score</label>
+                            <input type="number" id="assignment-total-score" placeholder="e.g., 100" value="100" min="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Feedback</label>
+                            <textarea id="assignment-feedback" placeholder="Lecturer feedback" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="addAssignment()">
+                        <i class="fas fa-plus"></i> Record Assignment
+                    </button>
+                </div>
+
+                <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">Assignment Records</h2>
+                <div id="assignments-container">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-file-alt"></i></div>
+                        <p>No assignments recorded yet. Start tracking your assignments!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transcript Section -->
+            <section id="transcript" class="section">
+                <h1 class="section-title">Academic Transcript</h1>
+                <p class="section-subtitle">View and export your complete academic record</p>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 class="card-title" style="margin: 0;">Transcript Summary</h3>
+                            <p style="color: var(--muted-light); margin: 0;">Your complete academic information</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="exportTranscript()">
+                            <i class="fas fa-download"></i> Export as JSON
+                        </button>
+                    </div>
+
+                    <!-- Student Info -->
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Student Information</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <div>
+                            <div style="color: var(--muted-light); font-size: 0.875rem;">Name:</div>
+                            <p style="font-weight: 600;" id="transcript-name">Victor Aleje</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--muted-light); font-size: 0.875rem;">Matric Number:</div>
+                            <p style="font-weight: 600;" id="transcript-matric">2021/001234</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--muted-light); font-size: 0.875rem;">Department:</div>
+                            <p style="font-weight: 600;" id="transcript-department">Computer Science</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--muted-light); font-size: 0.875rem;">Level:</div>
+                            <p style="font-weight: 600;" id="transcript-level">200 Level</p>
+                        </div>
+                    </div>
+
+                    <!-- Academic Summary -->
+                    <h3 style="margin-bottom: 1rem;">Academic Summary</h3>
+                    <div class="grid">
+                        <div class="stat-card">
+                            <div class="stat-label">GPA</div>
+                            <div class="stat-value" id="transcript-gpa">0.00</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">CGPA</div>
+                            <div class="stat-value" id="transcript-cgpa">0.00</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Courses</div>
+                            <div class="stat-value" id="transcript-courses">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Standing</div>
+                            <div id="transcript-standing" class="standing-badge standing-pass">Pass</div>
+                        </div>
+                    </div>
+
+                    <!-- Courses Table -->
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Courses Completed</h3>
+                    <div id="transcript-table-container">
+                        <p style="color: var(--muted-light); text-align: center; padding: 2rem;">No courses to display</p>
+                    </div>
+
+                    <!-- Export Info -->
+                    <div style="background: #dbeafe; border: 1px solid #93c5fd; border-radius: 8px; padding: 1rem; margin-top: 2rem; color: #0c2d6b;">
+                        <strong>Export Information:</strong> Click the "Export as JSON" button above to download your complete academic transcript. This file contains all your courses, assignments, and academic information in a standard format.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for editing profile image -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Update Profile Photo</h2>
+                <button class="modal-close" onclick="closeModal('imageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Photo URL</label>
+                <input type="text" id="image-url" placeholder="Enter photo URL">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="updateProfileImage()">
+                <i class="fas fa-save"></i> Save Photo
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
